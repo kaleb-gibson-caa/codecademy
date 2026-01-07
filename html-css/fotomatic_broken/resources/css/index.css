@@ -1,0 +1,351 @@
+html {
+  font-family: "Roboto", sans-serif;
+  font-size: 16px;
+}
+
+body {
+  display: relative;
+}
+
+/* --------------
+ Header  Section 
+---------------*/
+
+header .content {
+  position: fixed;
+  top: 0;
+
+  width: 100%;
+  padding: 2rem 1.87rem;
+  /* Size padding based on width */
+  box-sizing: border-box;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background-color: white;
+
+  z-index: 10;
+}
+
+header li {
+  display: inline;
+  padding: 0 1.85rem;
+}
+
+header .content img {
+  width: 1rem;
+  padding-left: 1.25rem;
+} 
+
+header .mobile {
+  display: none;
+}
+
+/* -----------
+ MAIN SECTION
+ ---------- */
+
+.main-content {
+  display: relative;
+  margin-top: 5rem;
+}
+
+/* Sign Up Section */
+
+#sign-up-section.banner {
+  height: 43rem;
+  
+  align-content: center;
+
+  background-image: url("../images/banner-landingpage.jpg");
+  background-repeat: no-repeat;
+  background-position: bottom;
+  background-size: cover;
+  color: white;
+}
+
+#sign-up-cta {
+  width: 27.5rem;
+  height: 16rem;
+
+  padding: 2rem 4rem;
+  margin-left: 10%;
+
+  border: 1px solid gray;
+  border-radius: 5px;
+  background-color: #9dc20b;
+}
+
+#sign-up-cta .content {
+  height: 100%;
+  
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  text-align: center;
+}
+
+
+#sign-up-cta .email {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+#sign-up-cta .cursive {
+  font-size: 2.25rem;
+  font-family: "Damion", cursive;
+}
+
+#sign-up-cta .striking {
+  font-size: 3.125rem;
+  font-weight: 500;
+  font-family: "Rubik", sans-serif;
+}
+
+#sign-up-cta span.email {
+  padding: 0 2rem;
+}
+
+#sign-up-cta .button {
+  padding: 1.25rem 0;
+  margin: 0 1.125rem;
+
+  background-color: #4a4a4a;
+  border-radius: 4px;
+}
+
+/* Features Section */
+#features-section {
+  position: relative;
+  padding: 4rem 5%;
+
+  display: flex;
+  align-content: center;
+  justify-content: center;
+
+  background-color: #f3f3f3;
+}
+
+#features-section .feature {
+  max-width: 54rem;
+  margin: 0 1rem;
+  padding: 2rem 1rem;
+
+  justify-content: center;
+
+  background-color: white;
+}
+
+#features-section .content {
+  text-align: center;
+}
+.feature .image-container {
+  max-width: 80%;
+  height: 65%;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.image-container img {
+  max-width: 100%;
+  display: block;
+  margin-bottom: 2rem;
+}
+
+.feature .content {
+  color: #4a4a4a;
+}
+
+.feature h2 {
+  font-weight: 600;
+  font-size: 2.25rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Filters Section */
+
+#filters-section {
+  position: relative;
+  background-color: #4a4a4a;
+  color: white;
+}
+
+#filters-section .content {
+  text-align: center;
+  padding-top: 4rem;
+  padding-bottom: 1rem;
+}
+
+#filters-section h2 {
+  font-weight: 600;
+  font-size: 2.25rem;
+}
+
+#filters-section h3  {
+  margin-bottom: 2rem;
+}
+
+#filters-section .images-container {
+  width: 100%;
+
+  padding: 2rem 1rem;
+  box-sizing: border-box;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* Quotes Section */
+
+#quotes-section .content {
+  padding: 4rem 1.25rem;
+  text-align: center;
+}
+
+#quotes-section .quote {
+  font-family: "Palatino", serif;
+  font-style: italic;
+  font-size: 1.87rem;
+  padding-right: 2rem;
+}
+
+/* Footer Section */
+
+footer .content {
+
+  padding: 2rem;
+  box-sizing: border-box;
+
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+
+  font-size: 0.87rem;
+  background-color: #9b9b9b;
+  color: white;
+}
+
+/* Mobile View */
+
+@media only screen and (max-width: 970px) {
+  .feature h2 {
+    font-weight: 400;
+    font-size: 1.25rem;
+  }
+
+  .feature h3 {
+    font-weight: 100;
+  }
+}
+@media only screen and (max-width: 760px) {
+  header .desktop, header .logo {
+    display: none;
+  }
+
+  header .content {
+    padding: 0.5rem;
+  }
+
+  header .mobile {
+    display: contents;
+    width: 100%;
+  }
+
+  header .mobile ul {
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    vertical-align: bottom;
+  }
+
+  header .mobile .button {
+    padding: 0.3rem;
+    
+    border-radius: 5px;
+    background-color: #9dc20b;
+    color: white;
+  }
+
+  header a {
+    line-height: 1.7;
+    font-size: 1rem;
+  }
+
+  header .content img {
+    width: auto;
+  }
+
+  /* Main Section */
+  .main-content {
+    margin-top: 2rem;
+  }
+
+  #sign-up-cta {
+    width: auto;
+    margin: 0;
+    background-color: transparent;
+    border: none;
+  }
+  #sign-up-cta .content {
+    justify-content: center;
+  }
+
+  #sign-up-cta .email {
+    display: none;
+  }
+
+  /* Features Section */
+
+  #features-section {
+    background-color: transparent;
+    flex-direction: column;
+    padding: 0.5rem;
+  }
+
+  .feature .image-container {
+    max-width: 100%;
+  }
+
+  /* Filters section */
+  #filters-section .content {
+    text-align: center;
+    padding: 1.5rem 0.75rem;
+  }
+
+  #filters-section h2 {
+    font-weight: 400;
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+  }
+
+  #filters-section h3  {
+    margin: 0;
+    font-weight: 100;
+  }
+
+  #filters-section .images-container {
+    padding: 0;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  #filters-section .extra {
+    display: none;
+  }
+
+  /* Quotes Section */
+  #quotes-section .content {
+    padding: 2rem 1.25rem;
+    justify-items: center;
+  }
+  #quotes-section .quote {
+    font-size: 1.45rem;
+  }
+
+  #quotes-section .quote-citation {
+    padding: 1rem;
+    display: block;
+  }
+}

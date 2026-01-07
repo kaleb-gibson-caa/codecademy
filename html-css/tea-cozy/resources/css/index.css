@@ -1,0 +1,159 @@
+body, a {
+  font-family: Helvetica, sans-serif;
+  background-color: black;
+  color: seashell;
+  opacity: 0.9;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+a, h4.weight-normal {
+  font-weight: normal;
+}
+
+h2 {
+  font-size: 32px;
+}
+
+
+
+/* Header */
+#logo {
+  height: 50px;
+  margin-left: 10px;
+
+}
+
+header {
+  min-height: 69px;
+  width: 100%;
+
+  position: fixed;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+
+  background-color: black;
+  border-bottom: 1px solid seashell;
+}
+
+nav ul {
+  display: flex;
+  justify-content: space-between;
+  width: 350px;
+  margin: 10px 10px 10px 0;
+}
+
+/* ------------ */
+/* MAIN SECTION */
+/* ------------ */
+
+/* Our Mission */
+.mission {
+  display: flex;
+  background-image: url("../images/mission-background.png");
+  height: 700px;
+  max-width: 1200px;
+  width: 100%;
+  align-items: center;
+}
+
+.our-mission h2, .our-mission h4 {
+  margin: 10px 0;
+}
+.our-mission {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: black;
+  
+  width: inherit;
+  min-height: 100px;
+}
+
+
+
+/* Tea of the Month */
+.tea-of-the-month {
+  margin-top: 50px;
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+}
+
+.tea-of-the-month h4, .tea-of-the-month h2 {
+  margin-bottom: 20px;
+}
+
+.tea-of-the-month figure {
+  margin: 10px;
+}
+
+figcaption {
+  padding: 10px 0px;
+}
+
+figure img {
+  height: 200px;
+  width: 300px;
+}
+
+.tea-of-the-month article {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: space-between;
+}
+
+/* Locations */
+
+.locations {
+  min-height: 500px;
+  max-width: 1200px;
+  width: 100%;
+
+  margin-top: 50px;
+  background-image: url("../images/locations-background.png");
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.locations h2 {
+  margin: 15px 0;
+}
+
+.locations h3 {
+  margin: 20px 0;
+}
+
+ .locations h4 {
+  margin: 35px 0;
+ }
+
+.locations h4 {
+  font-weight: normal;
+}
+.location-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.location-cards article {
+  width: 300px;
+  margin: 10px;
+  background-color: black;
+  border: 1px solid seashell;
+}

@@ -1,0 +1,43 @@
+
+.title {
+  font-size: 60px;
+  letter-spacing: 5px;
+  margin-bottom: 20px;
+}
+
+.main p  {
+  font-size: 24px;
+}
+
+.main {
+  text-align: center;
+  align-content: center;
+  position: relative;
+
+  margin: 20px auto 0;
+  height: 500px;
+  background-color: white;
+  padding: 20px 10px;
+}
+
+body {
+  background-color: hsl(68, 52%, 74%)
+}
+
+nav {
+  height:100px;
+  background-color: hsl(47, 39%, 34%);
+  align-content: center;
+}
+
+nav ul { 
+  margin: 0 auto;
+}
+
+nav li {
+  background-color: white;
+  border-radius: 10px;
+  padding: 5px 10px;
+  box-shadow: 0 5px hsl(37, 35%, 28%);
+  display: inline;
+}

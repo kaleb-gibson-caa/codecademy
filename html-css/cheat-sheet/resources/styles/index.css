@@ -1,0 +1,30 @@
+body {
+  margin: 0
+}
+
+nav ul {
+  list-style: none;
+  display: inline-block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  width: 400px;
+}
+
+table, td, th {
+  border-collapse: collapse;
+  border: 1px solid black;
+}
+
+td {
+  padding: 5px 10px;
+}
+
+#text-features {
+  display: inline-block;
+}

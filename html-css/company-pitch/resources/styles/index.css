@@ -1,0 +1,99 @@
+html {
+  font-family: "Montserrat", sans-serif;
+  font-size: 24px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Header */
+
+header {
+  width: 100%;
+  padding: 1rem 0.5rem;
+
+  display: flex;
+  justify-content: start;
+  align-items: center;
+
+  border-bottom: 10px solid hsl(0, 3%, 85%);
+}
+
+/* Logo Adjustments */
+header .company-logo {
+  height: 5rem;
+}
+
+header img {
+  height: 100%;
+}
+
+/* Search Bar */
+header .flex-padding {
+  width: 100%;
+  min-width: 7.5rem;
+  padding: 1rem 5rem;
+}
+
+header .search-bar {
+  position: relative;
+}
+
+.search-bar input {
+  height: 1.25rem;
+  width: 100%;
+  border-radius: 15px;
+  font: inherit;
+  padding: 1rem 1.5rem;
+  box-sizing: border-box;
+}
+
+.search-bar img {
+  position: absolute;
+  right: 0px;
+}
+
+/* Nav Section */
+nav ul {
+  width: 30rem;
+}
+
+nav ul li {
+  padding: 0 0.75rem;
+  display: inline;
+
+  font-weight: 600;
+  font-family: "Space Grotesk", sans-serif;
+  font-style: italic;
+  font-size: 1.25rem;
+}
+
+/* Nav Link Decorations */
+
+nav ul li a: {
+
+}
+
+/* Flex Bar First, then collapse */
+.reposition {
+  width: 100%;
+  box-sizing: border-box;
+  
+  display: flex;
+  justify-content: center;
+  align-content: center;
+  align-items: center;
+}
+
+/* Viewport Shenanigans */
+
+/* Breakpoint: Monitors+ (1260px+ */
+
+@media only screen and (max-width: 1340px) {
+  .reposition {
+    flex-wrap: wrap;
+  }
+}
+
