@@ -96,8 +96,8 @@ function idInvalidCardCompanies( arr, fun ) {
 }
 
 console.log(idInvalidCardCompanies(batch, findInvalidCards));
-// const invalidCards = findInvalidCards(batch);
-// console.log(invalidCards);
+const invalidCards = findInvalidCards(batch);
+console.log(invalidCards);
 
 /*
 
@@ -160,16 +160,112 @@ For 3 digits:
   * At that point determine the locations of those random signatures in the Cred Card Number
 */
 
-function convertToValid( str, num ) {
-  if (typeof str !== 'number' ) return 'Please enter characters. Do not leave the input empty or contain other special characters.'
-  if (typeof num !== 'undefined' && typeof num !== 'number' ) return 'Please only enter a nnumber in this field.' 
-  
-  let arr = str.split('');
+const setRandomDigits = (num) => {
+  /*
+  setRandomDigits
+  returns two inetgers
+  1. threeDigits - the amount of 3-digit credit card patterns defined under the Luhn Algorithm
+  2. twoDigits - the amount of 2-digit credit card patterns defined under the Luhn Algorithm
 
-  // Determine number of 2-digit and 3-digit relations
-  if (arr.length >= 5) {
-    if 
+  expr - A modularithmic function that returns the pattern: 0, 4, 2, 0, 4, etc.
+
+           8*(x mod 3)
+  f(x) = ---------------
+          4 ^ (x mod 3)
+  
+  f(0) = 0, f(2) = 2, f(64) = 4
+  */
+
+  let twoDigits = 0;
+  let threeDigits = 0;
+
+  const expr = (num2 = 1) => (8 * num2 * (num % 3) ) / (4 ** (num % 3));
+  const div = (num - expr(2)) / 3;
+  
+
+  threeDigits = Math.floor(Math.random() * div + 1);
+  if (div % 2 === 1 && threeDigits % 2 === 0 ) threeDigits++
+  if (div % 2 === 0 && threeDigits % 2 === 1 ) threeDigits--;
+
+  twoDigits = expr() + ((div - threeDigits) * 3) / 2
+  // Final Changes
+  return [threeDigits, twoDigits]
+
+  // Previous Code
+  /*
+  if (num % 3 === 0) {
+    div = num / 3;
+    if (div % 2 === 1) {
+      threeDigits = Math.floor(Math.random() * div + 1);
+      if (threeDigits % 2 === 0 ) threeDigits++;
+    } else {
+      threeDigits = Math.floor(Math.random() * div + 1);
+      if (threeDigits % 2 === 1 ) threeDigits--;
+    }
+
+    div -= threeDigits;
+    twoDigits = (div * 3) / 2;
+
+  } else if ( num % 3 === 1) {
+    div = (num - 4) / 3;
+    if (div % 2 === 1) {
+      threeDigits = Math.floor(Math.random() * div + 1);
+      if (threeDigits % 2 === 0 ) threeDigits++;
+    } else {
+      threeDigits = Math.floor(Math.random() * div + 1);
+      if (threeDigits % 2 === 1 ) threeDigits--;
+    }
+    div -= threeDigits;
+    twoDigits = 2 + (div * 3) / 2
+
+  } else if (num % 3 === 2) {
+    div = (num - 2) / 3;
+    if (div % 2 === 1) {
+      threeDigits = Math.floor(Math.random() * div + 1);
+      if (threeDigits % 2 === 0 ) threeDigits++;
+    } else {
+      threeDigits = Math.floor(Math.random() * div + 1);
+      if (threeDigits % 2 === 1 ) threeDigits--;
+    }
+    div -= threeDigits;
+    twoDigits = 1 + (div * 3) / 2;
   }
+  */
 }
 
-convertToValid([1, 3, 4, 4])
+function convertToValid( str) {  
+
+  const currArr = str.split('');
+  const num = currArr.length
+  let [threeDigits, twoDigits] = setRandomDigits(num);
+  // console.log(`3 digit signatures: ${threeDigits}\n2 digit signatures: ${twoDigits}\nNumber of chars: ${num}`);
+
+  let [x, y, z, index, newArr] = [0, 0, 0, 0, []]
+  
+  do {
+    pick = threeDigits && twoDigits 
+    ? ['A', 'B'][Math.floor(Math.random() * 2)] 
+    : threeDigits || twoDigits
+
+    if (pick === 'A' || pick === twoDigits) {
+      y = Number(currArr[index])
+      x = ((-(y * 2) % 10) + 10) % 10;
+      
+      newArr.push(y, x);
+      index += 2;
+      twoDigits--;
+    } else {
+      y = Number(currArr[index])
+      z = Number(currArr[index + 1]);
+      x = ((-(y + z * 2) % 10) + 10) % 10;
+
+      newArr.push(y, z, x);
+      index += 3;
+      threeDigits--;
+    }
+  } while (threeDigits || twoDigits)
+
+  return newArr;
+} 
+
+console.log(convertToValid(`${Math.floor(Math.random() * 10E15)}`))
